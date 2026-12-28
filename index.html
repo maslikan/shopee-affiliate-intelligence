@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Dashboard pribadi analitik Shopee Affiliate.">
+  <title>Shopee Affiliate Intelligence</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">SA</span><span><b>Shopee Affiliate</b><small>INTELLIGENCE</small></span></a>
+      <div class="top-actions"><span id="connection" class="status"><i></i> Menghubungkan</span><button id="logoutBtn" class="btn btn-quiet hidden">Keluar</button></div>
+    </header>
+    <main>
+      <section id="authView" class="auth-layout">
+        <div class="hero-copy"><span class="eyebrow">PERSONAL ANALYTICS WORKSPACE</span><h1>Ubah laporan menjadi <em>keputusan.</em></h1><p>Satukan data performa affiliate, pahami produk yang bekerja, dan temukan langkah konten berikutnya berdasarkan angka nyata.</p><div class="trust-note">🔒 Ruang pribadi · Data tersimpan di Supabase</div></div>
+        <form id="authForm" class="panel auth-card">
+          <div class="tabs"><button type="button" class="tab active" data-mode="login">Masuk</button><button type="button" class="tab" data-mode="signup">Buat akun</button></div>
+          <h2 id="authTitle">Selamat datang kembali</h2><p class="muted" id="authHint">Masuk untuk melihat analitik affiliate Anda.</p>
+          <label>Email<input id="email" type="email" autocomplete="email" required placeholder="nama@email.com"></label>
+          <label>Password<input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="Minimal 6 karakter"></label>
+          <button class="btn btn-primary full" id="authSubmit" type="submit">Masuk</button>
+          <p id="authMessage" class="form-message" role="status"></p>
+        </form>
+      </section>
+      <section id="appView" class="hidden">
+        <div class="welcome-row"><div><span class="eyebrow">OVERVIEW</span><h1>Dashboard affiliate</h1><p class="muted">Ringkasan berdasarkan laporan yang Anda impor.</p></div><button id="refreshBtn" class="btn btn-quiet">↻ Perbarui</button></div>
+        <div class="notice"><b>Data aktual, bukan perkiraan.</b> Angka di bawah hanya muncul setelah laporan Shopee Anda diimpor.</div>
+        <section class="metric-grid">
+          <article class="metric-card"><span>Total klik</span><strong id="mClicks">—</strong><small id="clickTrend">Belum ada data</small></article>
+          <article class="metric-card"><span>Pesanan</span><strong id="mOrders">—</strong><small>Pesanan tercatat</small></article>
+          <article class="metric-card"><span>Penjualan</span><strong id="mSales">—</strong><small>Nilai penjualan</small></article>
+          <article class="metric-card accent-card"><span>Komisi</span><strong id="mCommission">—</strong><small>Komisi bersih jika tersedia</small></article>
+        </section>
+        <div class="content-grid">
+          <section class="panel">
+            <div class="section-heading"><div><span class="eyebrow">DATA CENTER</span><h2>Impor laporan Shopee</h2></div><span class="step-tag">01</span></div>
+            <p class="muted">Unggah CSV atau Excel yang diekspor dari dashboard Shopee Affiliate. File diproses di browser dan ringkasannya disimpan ke database.</p>
+            <label class="upload-zone" for="reportFile"><span class="upload-icon">↑</span><b>Pilih file laporan</b><small>CSV, XLSX, atau XLS · Maksimal 10 MB</small><input id="reportFile" type="file" accept=".csv,.xlsx,.xls"></label>
+            <div id="fileInfo" class="file-info hidden"></div>
+            <div id="mappingArea" class="mapping-area hidden">
+              <p class="muted small">Periksa pemetaan kolom sebelum menyimpan. Kolom yang tidak tersedia akan dianggap 0/kosong.</p>
+              <div id="mappingFields" class="mapping-grid"></div>
+              <button id="importBtn" class="btn btn-primary full" type="button">Validasi dan simpan laporan</button>
+            </div>
+            <p id="importMessage" class="form-message" role="status"></p>
+          </section>
+          <section class="panel">
+            <div class="section-heading"><div><span class="eyebrow">INSIGHT</span><h2>Ringkasan performa</h2></div><span class="step-tag">02</span></div>
+            <div id="insightEmpty" class="empty-state"><span>◌</span><b>Belum ada pola untuk dianalisis</b><p>Impor laporan terlebih dahulu. Sistem akan menghitung rasio klik ke pesanan, komisi, dan produk dengan performa terbaik.</p></div>
+            <div id="insightContent" class="insight-content hidden"></div>
+          </section>
+        </div>
+        <section class="panel history-panel"><div class="section-heading"><div><span class="eyebrow">ACTIVITY</span><h2>Riwayat impor</h2></div></div><div id="historyList" class="history-list"><p class="muted">Belum ada laporan.</p></div></section>
+        <footer>Analitik pribadi · Tidak terhubung untuk melakukan transaksi di Shopee.</footer>
+      </section>
+    </main>
+  </div>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
